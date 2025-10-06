@@ -1,22 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Ascii Art Web</title>
+    <link rel="stylesheet" href="/style.css">
+    <title>ASCII Art Web</title>
 </head>
 <body>
-    <h1>Ascii Art Generator</h1>
+    <h1>ASCII Art Generator</h1>
         <form action="/ascii-art" method="POST">
         <label for="text">Enter text:</label><br>
 <textarea name="text" id="text" rows="5" cols="50" required></textarea><br>
         
         <label>Select banner:</label><br>
-        <input type="radio" name="banner" value="standard" required> Standard<br>
+        <input type="radio" name="banner" value="standard" checked> Standard<br>
         <input type="radio" name="banner" value="shadow"> Shadow<br>
         <input type="radio" name="banner" value="thinkertoy"> Thinkertoy<br><br>
 
         <button type="submit">Generate</button>
     </form>
-        <h2>Result:</h2>
-    <pre>{{.Result}}</pre>   
+      {{if .Error}}
+  <div style="color:red; font-weight:bold;">
+    {{.Error}}
+  </div>
+{{end}}
+
+{{if .Result}}
+   <div class="output"><pre>{{.Result}}</pre></div>
+{{end}}
+ 
 </body>
 </html>

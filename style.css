@@ -1,0 +1,135 @@
+/* General Page Styling */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0d1117, #1f2937);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+/* Header */
+h1 {
+  color: #22d3ee;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+}
+
+/* Form Container */
+form {
+  background-color: #1e293b;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  padding: 30px;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Text Input Area */
+textarea {
+  width: 100%;
+  height: 120px;
+  resize: none;
+  border: 2px solid #334155;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+textarea:focus {
+  border-color: #22d3ee;
+  outline: none;
+  box-shadow: 0 0 10px #22d3ee;
+}
+
+/* Radio Buttons Section */
+.banner-options {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+label {
+  position: relative;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #94a3b8;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+  transition: all 0.3s ease;
+}
+
+/* Default radio button colors */
+input[type="radio"]:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 0 6px #38bdf8;
+}
+
+input[type="radio"]:checked {
+  background-color: #22d3ee;
+  border-color: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+  transform: scale(1.1);
+}
+
+/* Label hover effect */
+label:hover {
+  color: #38bdf8;
+  text-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+}
+
+/* Submit Button */
+button {
+  width: 100%;
+  background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #3b82f6, #22d3ee);
+  box-shadow: 0 0 10px #38bdf8;
+  transform: translateY(-2px);
+}
+
+/* Output Box */
+.output {
+  margin-top: 30px;
+  background: #0f172a;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 600px;
+  white-space: pre;
+  overflow-x: auto;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+}
+
+.output pre {
+  color: #e2e8f0;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
