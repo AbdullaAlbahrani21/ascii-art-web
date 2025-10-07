@@ -7,8 +7,8 @@
 <body>
     <h1>ASCII Art Generator</h1>
         <form action="/ascii-art" method="POST">
-        <label for="text">Enter text:</label><br>
-<textarea name="text" id="text" rows="5" cols="50" required></textarea><br>
+        <label for="text">Enter text: (1000 character max)</label><br>
+<textarea name="text" id="text" rows="5" cols="50" maxlength="1000"></textarea><br>
         
         <label>Select banner:</label><br>
         <input type="radio" name="banner" value="standard" checked> Standard<br>

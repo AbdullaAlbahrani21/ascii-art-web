@@ -16,18 +16,17 @@ var allowedBanners = map[string]struct{}{
 }
 
 // Home page handler
+// Home page handler
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
-		http.NotFound(w, r)
+		http.NotFound(w, r) // sends 404 and body
 		return
 	}
-
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
-	renderTemplate(w, "", "")
+	renderTemplate(w, http.StatusOK, "", "")
 }
 
 // ASCII art generator handler
@@ -40,40 +39,43 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	text := r.FormValue("text")
 	banner := r.FormValue("banner")
 
-	// Validate banner
 	if _, ok := allowedBanners[banner]; !ok {
-		renderTemplate(w, "", " 400 Bad Request - Invalid banner. Allowed: standard, shadow, thinkertoy.")
 		log.Printf("invalid banner request from %s: %q", r.RemoteAddr, banner)
+		renderTemplate(w, http.StatusBadRequest, "", "400 Bad Request - Invalid banner. Allowed: standard, shadow, thinkertoy.")
 		return
 	}
 
-	// Normalize newlines (Windows vs Linux/Mac)
+	if len(text) > 1000 {
+		log.Printf("invalid maxlength request from %s: %q", r.RemoteAddr, banner)
+		renderTemplate(w, http.StatusBadRequest, "", "400 Bad Request - Exceeded max character length: 1000")
+		return
+	}
+
 	text = strings.ReplaceAll(text, "\r\n", "\n")
 
-	// Generate ASCII art
 	result, err := GenerateASCII(text, banner)
 	if err != nil {
-		// Unsupported characters
-		if strings.HasPrefix(err.Error(), "unsupported char") {
-			renderTemplate(w, "", "400 Bad Requst - Input contains unsupported characters. Only ASCII 32–126 allowed.")
-			return
+		switch {
+		case strings.HasPrefix(err.Error(), "unsupported char"):
+			renderTemplate(w, http.StatusBadRequest, "", "400 Bad Request - Input contains unsupported characters. Only ASCII 32–126 allowed.")
+		case errors.Is(err, fs.ErrNotExist):
+			renderTemplate(w, http.StatusNotFound, "", "404 Not Found - Banner not found.")
+		default:
+			renderTemplate(w, http.StatusInternalServerError, "", "500 Internal Server Error - while generating ASCII art.")
 		}
-		// Banner not found
-		if errors.Is(err, fs.ErrNotExist) {
-			renderTemplate(w, "", "404 Not Found - Banner not found.")
-			return
-		}
-		// Fallback error
-		renderTemplate(w, "", "500 Internal server error - while generating ASCII art.")
 		return
 	}
 
-	// Success
-	renderTemplate(w, result, "")
+	renderTemplate(w, http.StatusOK, result, "")
 }
 
-// Template rendering helper
-func renderTemplate(w http.ResponseWriter, result string, errMsg string) {
+func renderTemplate(w http.ResponseWriter, status int, result, errMsg string) {
+	// Set the status BEFORE writing body
+	if status == 0 {
+		status = http.StatusOK
+	}
+	w.WriteHeader(status)
+
 	tmpl, err := template.ParseFiles("mainpage.html")
 	if err != nil {
 		if errors.Is(err, fs.ErrNotExist) {
@@ -92,5 +94,5 @@ func renderTemplate(w http.ResponseWriter, result string, errMsg string) {
 		Error:  errMsg,
 	}
 
-	tmpl.Execute(w, data)
+	_ = tmpl.Execute(w, data)
 }
