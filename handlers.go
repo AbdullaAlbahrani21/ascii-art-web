@@ -33,7 +33,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 // ASCII art generator handler
 func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
+		http.Error(w, "400 Bad Request - Invalid request method", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -42,7 +42,7 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Validate banner
 	if _, ok := allowedBanners[banner]; !ok {
-		renderTemplate(w, "", " 400 Bad Request - Invalid banner. Allowed: standard, shadow, thinkertoy.")
+		renderTemplate(w, "", "400 Bad Request - Invalid banner. Allowed: standard, shadow, thinkertoy.")
 		log.Printf("invalid banner request from %s: %q", r.RemoteAddr, banner)
 		return
 	}
