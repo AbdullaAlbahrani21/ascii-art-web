@@ -40,19 +40,18 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	banner := r.FormValue("banner")
 
 	if _, ok := allowedBanners[banner]; !ok {
-		renderTemplate(w, "", "400 Bad Request - Invalid banner. Allowed: standard, shadow, thinkertoy.")
-		log.Printf("invalid banner request from %s: %q", r.RemoteAddr, banner)
+		log.Printf("400 Bad Request - invalid banner: %q", banner)
 		renderTemplate(w, http.StatusBadRequest, "", "400 Bad Request - Invalid banner. Allowed: standard, shadow, thinkertoy.")
 		return
 	}
 
+	text = strings.ReplaceAll(text, "\r\n", "\n")
+
 	if len(text) > 1000 {
-		log.Printf("invalid maxlength request from %s: %q", r.RemoteAddr, banner)
+		log.Print("400 Bad Request - Exceeded max character length: 1000")
 		renderTemplate(w, http.StatusBadRequest, "", "400 Bad Request - Exceeded max character length: 1000")
 		return
 	}
-
-	text = strings.ReplaceAll(text, "\r\n", "\n")
 
 	result, err := GenerateASCII(text, banner)
 	if err != nil {
