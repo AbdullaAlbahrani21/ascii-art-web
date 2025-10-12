@@ -26,7 +26,6 @@ func GenerateASCII(input, banner string) (string, error) {
 	var output strings.Builder
 
 	for _, line := range lines {
-
 		for row := 0; row < glyphHeight; row++ {
 			for _, r := range line {
 				if r < firstRune || r > lastRune {
@@ -37,7 +36,6 @@ func GenerateASCII(input, banner string) (string, error) {
 			output.WriteString("\n")
 		}
 	}
-
 	return output.String(), nil
 }
 
