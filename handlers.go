@@ -16,7 +16,6 @@ var allowedBanners = map[string]struct{}{
 }
 
 // Home page handler
-// Home page handler
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.NotFound(w, r) // sends 404 and body
