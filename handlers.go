@@ -67,7 +67,7 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func renderTemplate(w http.ResponseWriter, status int, result, errMsg string) {
-	// Set the status BEFORE writing body
+	// Set the status before writing body
 	w.WriteHeader(status)
 
 	tmpl, err := template.ParseFiles("mainpage.html")
