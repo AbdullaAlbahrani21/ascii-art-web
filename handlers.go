@@ -92,3 +92,4 @@ func renderTemplate(w http.ResponseWriter, status int, result, errMsg string) {
 		log.Printf("template execution error: %v", err)
 	}
 }
+// test
