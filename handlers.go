@@ -18,11 +18,11 @@ var allowedBanners = map[string]struct{}{
 // Home page handler
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
-		http.NotFound(w, r) // sends 404 and body
+		http.NotFound(w, r)
 		return
 	}
 	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		http.Error(w, "400 Bad Request - Invalid request method", http.StatusMethodNotAllowed)
 		return
 	}
 	renderTemplate(w, http.StatusOK, "", "")
