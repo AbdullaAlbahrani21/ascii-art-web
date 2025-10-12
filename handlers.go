@@ -56,10 +56,8 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case strings.HasPrefix(err.Error(), "unsupported char"):
 			renderTemplate(w, http.StatusBadRequest, "", "400 Bad Request - Input contains unsupported characters. Only ASCII 32-126 allowed.")
-		case errors.Is(err, fs.ErrNotExist):
-			renderTemplate(w, http.StatusNotFound, "", "404 Not Found - Banner not found.")
 		default:
-			renderTemplate(w, http.StatusInternalServerError, "", "500 Internal Server Error - while generating ASCII art.")
+			renderTemplate(w, http.StatusInternalServerError, "", "500 Internal Server Error")
 		}
 		return
 	}
