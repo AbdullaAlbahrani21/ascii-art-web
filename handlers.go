@@ -68,17 +68,14 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 
 func renderTemplate(w http.ResponseWriter, status int, result, errMsg string) {
 	// Set the status BEFORE writing body
-	if status == 0 {
-		status = http.StatusOK
-	}
 	w.WriteHeader(status)
 
 	tmpl, err := template.ParseFiles("mainpage.html")
 	if err != nil {
 		if errors.Is(err, fs.ErrNotExist) {
-			http.Error(w, "template not found", http.StatusNotFound)
+			http.Error(w, "404 Not Found - template not found", http.StatusNotFound)
 		} else {
-			http.Error(w, "could not load page", http.StatusInternalServerError)
+			http.Error(w, "500 Internal Server Error - could not load page", http.StatusInternalServerError)
 		}
 		return
 	}
