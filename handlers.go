@@ -65,7 +65,6 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-
 	renderTemplate(w, http.StatusOK, result, "")
 }
 
@@ -94,5 +93,7 @@ func renderTemplate(w http.ResponseWriter, status int, result, errMsg string) {
 		Error:  errMsg,
 	}
 
-	_ = tmpl.Execute(w, data)
+	if err := tmpl.Execute(w, data); err != nil {
+		log.Printf("template execution error: %v", err)
+	}
 }
