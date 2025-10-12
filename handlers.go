@@ -22,7 +22,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method != http.MethodGet {
-		http.Error(w, "400 Bad Request - Invalid request method", http.StatusMethodNotAllowed)
+		http.Error(w, "400 Bad Request - Invalid request method", http.StatusBadRequest)
 		return
 	}
 	renderTemplate(w, http.StatusOK, "", "")
@@ -31,7 +31,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 // ASCII art generator handler
 func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "400 Bad Request - Invalid request method", http.StatusMethodNotAllowed)
+		http.Error(w, "400 Bad Request - Invalid request method", http.StatusBadRequest)
 		return
 	}
 
